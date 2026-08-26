@@ -1,7 +1,7 @@
 import { 秒 } from "../値/秒.ts";
 import type { I音声の作業場, 緩衝生成引数 } from "./音声の作業場.ts";
 
-export type 作業場の状態 = "停止中" | "動作中" | "閉鎖済み";
+export type 作業場の状態 = "停止中" | "動作中" | "閉鎖済み" | "中断中";
 
 /**
  * ブラウザの AudioContext を内包する作業場実装。
@@ -85,6 +85,8 @@ export class ブラウザの音声の作業場 implements I音声の作業場 {
         return "閉鎖済み";
       case "suspended":
         return "停止中";
+      case "interrupted":
+        return "中断中";
     }
     throw new Error(`未知の作業場の状態です: ${this._音声処理の場.state}`);
   }

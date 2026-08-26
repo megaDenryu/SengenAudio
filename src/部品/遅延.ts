@@ -7,7 +7,7 @@ export interface 遅延構築引数 {
   readonly 作業場: I音声の作業場;
   readonly 遅延の長さ: 秒;
   readonly 帰還の比: 音量の比;
-  readonly 最大の遅延?: 秒;
+  readonly 最大の遅延: 秒;
 }
 
 /**
@@ -18,10 +18,9 @@ export class 遅延 extends 音声部品 {
   private readonly _帰還ノード: GainNode;
 
   constructor(引数: 遅延構築引数) {
-    const 最大の遅延 = 引数.最大の遅延 ?? 秒.生成する(Math.max(5, 引数.遅延の長さ.数値() * 2));
     const 入力ノード = 引数.作業場.利得ノードを作る();
     const 出力ノード = 引数.作業場.利得ノードを作る();
-    const 遅延ノード = 引数.作業場.遅延ノードを作る(最大の遅延);
+    const 遅延ノード = 引数.作業場.遅延ノードを作る(引数.最大の遅延);
     const 帰還ノード = 引数.作業場.利得ノードを作る();
 
     遅延ノード.delayTime.value = 引数.遅延の長さ.数値();

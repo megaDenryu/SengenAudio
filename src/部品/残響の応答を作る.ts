@@ -2,7 +2,7 @@ import { 秒 } from "../値/秒.ts";
 import type { I音声の作業場 } from "../核/音声の作業場.ts";
 import { 決定論的疑似乱数 } from "./疑似乱数.ts";
 
-export interface インパルス応答生成引数 {
+export interface 残響の応答の引数 {
   readonly 作業場: I音声の作業場;
   readonly 長さ: 秒;
   readonly 減衰の指数: number;
@@ -10,10 +10,10 @@ export interface インパルス応答生成引数 {
 }
 
 /**
- * 決定論的疑似乱数と指数減衰カーブに基づき、残響用のインパルス応答緩衝(AudioBuffer)を生成する。
+ * 決定論的疑似乱数と指数減衰カーブに基づき、残響用の応答緩衝(AudioBuffer)を生成する。
  */
-export function インパルス応答緩衝を生成する(
-  引数: インパルス応答生成引数,
+export function 残響の応答の緩衝を作る(
+  引数: 残響の応答の引数,
 ): AudioBuffer {
   const 標本率 = 引数.作業場.標本率();
   const 全標本数 = Math.max(1, Math.floor(標本率 * 引数.長さ.数値()));

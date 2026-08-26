@@ -12,11 +12,7 @@ class ノード切断資源 implements 破棄可能資源 {
   constructor(private readonly _ノード: AudioNode) {}
 
   破棄する(): void {
-    try {
-      this._ノード.disconnect();
-    } catch {
-      // 既に切断されている場合の環境差異を安全に吸収する
-    }
+    this._ノード.disconnect();
   }
 }
 

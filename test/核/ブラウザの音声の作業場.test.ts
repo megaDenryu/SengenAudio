@@ -1,0 +1,79 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { ブラウザの音声の作業場 } from "../../src/核/ブラウザの音声の作業場.ts";
+import { 偽BaseAudioContext } from "../補助/偽BaseAudioContext.ts";
+
+class 偽AudioContext extends 偽BaseAudioContext implements AudioContext {
+  baseLatency: number = 0;
+  outputLatency: number = 0;
+  override state: AudioContextState = "running";
+  閉じられたか: boolean = false;
+
+  状態を設定する(新状態: AudioContextState): void { this.state = 新状態; }
+  async close(): Promise<void> {
+    this.閉じられたか = true;
+    this.state = "closed";
+  }
+  createMediaElementSource(): MediaElementAudioSourceNode { throw new Error("未実装"); }
+  createMediaStreamDestination(): MediaStreamAudioDestinationNode { throw new Error("未実装"); }
+  createMediaStreamSource(): MediaStreamAudioSourceNode { throw new Error("未実装"); }
+  getOutputTimestamp(): AudioTimestamp { throw new Error("未実装"); }
+  async suspend(): Promise<void> { this.state = "suspended"; }
+}
+
+function 偽環境で実行する(
+  検証: (取得: () => 偽AudioContext) => void | Promise<void>,
+): Promise<void> | void {
+  const 元 = Reflect.get(globalThis, "AudioContext");
+  let 偽の場: 偽AudioContext | null = null;
+  Reflect.set(globalThis, "AudioContext", class extends 偽AudioContext {
+    constructor() {
+      super();
+      偽の場 = this;
+    }
+  });
+  try {
+    const 結果 = 検証(() => 偽の場!);
+    if (結果 instanceof Promise) {
+      return 結果.finally(() => Reflect.set(globalThis, "AudioContext", 元));
+    }
+  } finally {
+    Reflect.set(globalThis, "AudioContext", 元);
+  }
+}
+
+describe("ブラウザの音声の作業場", () => {
+  it("同期の作成する()でインスタンスが生成できる", () => {
+    偽環境で実行する((取得) => {
+      const 作業場 = ブラウザの音声の作業場.作成する();
+      assert.notStrictEqual(作業場, undefined);
+      assert.notStrictEqual(取得(), null);
+    });
+  });
+
+  it("状態()が3つの状態を正しく日本語に変換する", () => {
+    偽環境で実行する((取得) => {
+      const 作業場 = ブラウザの音声の作業場.作成する();
+      const 偽の場 = 取得();
+      assert.strictEqual(作業場.状態(), "動作中");
+      偽の場.状態を設定する("suspended");
+      assert.strictEqual(作業場.状態(), "停止中");
+      偽の場.状態を設定する("closed");
+      assert.strictEqual(作業場.状態(), "閉鎖済み");
+    });
+  });
+
+  it("破棄する()でcloseが呼ばれ、二重破棄は例外を投げる", async () => {
+    await 偽環境で実行する(async (取得) => {
+      const 作業場 = ブラウザの音声の作業場.作成する();
+      const 偽の場 = 取得();
+      await 作業場.破棄する();
+      assert.strictEqual(偽の場.閉じられたか, true);
+      assert.strictEqual(作業場.状態(), "閉鎖済み");
+      await assert.rejects(
+        () => 作業場.破棄する(),
+        /ブラウザの音声の作業場は既に破棄されています。二重破棄はできません/,
+      );
+    });
+  });
+});

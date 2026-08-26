@@ -20,7 +20,7 @@ export class 秒 {
     return 秒.生成する(this._値 + 他._値);
   }
 
-  引いた差(他: 秒): 秒 {
+  差を求める(他: 秒): 秒 {
     const 差 = this._値 - 他._値;
     if (差 < 0) {
       throw new Error(

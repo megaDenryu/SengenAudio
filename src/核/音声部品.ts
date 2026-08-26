@@ -10,7 +10,7 @@ export interface 音声部品構築引数 {
  * 信号の接続(子の出力を親の入力へ接続)と、資源台帳によるノード破棄の連鎖を受け持つ。
  */
 export class 音声部品 {
-  readonly 資源台帳: 資源台帳;
+  protected readonly 資源台帳: 資源台帳;
   private readonly _入力ノード: AudioNode;
   private readonly _出力ノード: AudioNode;
   private readonly _子部品一覧: 音声部品[] = [];
@@ -63,11 +63,7 @@ export class 音声部品 {
         子.破棄する();
       }
     }
-    try {
-      this._出力ノード.disconnect();
-    } catch {
-      // 既に切断されている場合は安全に無視
-    }
+    this._出力ノード.disconnect();
     this.資源台帳.すべて破棄する();
     if (this._親部品 !== null) {
       const 自分の位置 = this._親部品._子部品一覧.indexOf(this);

@@ -5,8 +5,8 @@ import { 音声部品 } from "../核/音声部品.ts";
 
 export interface 動的圧縮構築引数 {
   readonly 作業場: I音声の作業場;
-  readonly 閾値?: デシベル;
-  readonly 膝?: デシベル;
+  readonly 圧縮を始める音量?: デシベル;
+  readonly 圧縮の折れ曲がりの幅?: デシベル;
   readonly 圧縮比?: number;
   readonly 立ち上がり秒?: 秒;
   readonly 戻り秒?: 秒;
@@ -21,11 +21,11 @@ export class 動的圧縮 extends 音声部品 {
   constructor(引数: 動的圧縮構築引数) {
     const 圧縮ノード = 引数.作業場.動的圧縮ノードを作る();
 
-    if (引数.閾値 !== undefined) {
-      圧縮ノード.threshold.value = 引数.閾値.数値();
+    if (引数.圧縮を始める音量 !== undefined) {
+      圧縮ノード.threshold.value = 引数.圧縮を始める音量.数値();
     }
-    if (引数.膝 !== undefined) {
-      圧縮ノード.knee.value = 引数.膝.数値();
+    if (引数.圧縮の折れ曲がりの幅 !== undefined) {
+      圧縮ノード.knee.value = 引数.圧縮の折れ曲がりの幅.数値();
     }
     if (引数.圧縮比 !== undefined) {
       圧縮ノード.ratio.value = 引数.圧縮比;
@@ -45,15 +45,15 @@ export class 動的圧縮 extends 音声部品 {
     this._圧縮ノード = 圧縮ノード;
   }
 
-  閾値を設定する(閾値: デシベル): this {
+  圧縮を始める音量を設定する(音量: デシベル): this {
     this.破棄済みを検査する();
-    this._圧縮ノード.threshold.value = 閾値.数値();
+    this._圧縮ノード.threshold.value = 音量.数値();
     return this;
   }
 
-  膝を設定する(膝: デシベル): this {
+  圧縮の折れ曲がりの幅を設定する(幅: デシベル): this {
     this.破棄済みを検査する();
-    this._圧縮ノード.knee.value = 膝.数値();
+    this._圧縮ノード.knee.value = 幅.数値();
     return this;
   }
 

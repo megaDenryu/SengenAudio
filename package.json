@@ -1,0 +1,16 @@
+{
+  "name": "sengen-audio",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "SengenUIと同じ精神の、Web Audioの上の薄い宣言的な音声層",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "node --experimental-transform-types --test test/**/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.9.3"
+  }
+}

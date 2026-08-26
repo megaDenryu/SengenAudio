@@ -1,5 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { デシベル } from "../../src/値/デシベル.ts";
 import { 秒 } from "../../src/値/秒.ts";
 import { 周波数ヘルツ } from "../../src/値/周波数ヘルツ.ts";
 import { 音量の比 } from "../../src/値/音量の比.ts";
@@ -48,14 +49,14 @@ describe("効果部品群", () => {
     const 作業場 = new 偽音声の作業場();
     const 圧縮 = 動的圧縮を作る({
       作業場,
-      閾値デシベル: -20,
-      膝デシベル: 10,
+      閾値: デシベル.生成する(-20),
+      膝: デシベル.生成する(10),
       圧縮比: 4,
       立ち上がり秒: 秒.生成する(0.01),
       戻り秒: 秒.生成する(0.2),
     });
 
-    圧縮.閾値を設定する(-15);
+    圧縮.閾値を設定する(デシベル.生成する(-15));
     圧縮.立ち上がり秒を設定する(秒.生成する(0.02));
     assert.strictEqual(圧縮.破棄済みか, false);
   });

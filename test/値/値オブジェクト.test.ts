@@ -1,5 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { デシベル } from "../../src/値/デシベル.ts";
+import { ミリ秒 } from "../../src/値/ミリ秒.ts";
 import { 秒 } from "../../src/値/秒.ts";
 import { 周波数ヘルツ } from "../../src/値/周波数ヘルツ.ts";
 import { 半音 } from "../../src/値/半音.ts";
@@ -105,6 +107,36 @@ describe("音の値オブジェクト", () => {
 
     it("小数では例外を投げる", () => {
       assert.throws(() => 半音.生成する(1.5));
+    });
+  });
+
+  describe("ミリ秒", () => {
+    it("0より大きい有限数値で生成でき、秒と相互に変換できる", () => {
+      const 周期 = ミリ秒.生成する(25);
+      assert.strictEqual(周期.数値(), 25);
+      assert.strictEqual(周期.秒へ変換する().数値(), 0.025);
+      assert.strictEqual(ミリ秒.秒から生成する(秒.生成する(0.5)).数値(), 500);
+    });
+
+    it("0以下や無限大では例外を投げる", () => {
+      assert.throws(() => ミリ秒.生成する(0));
+      assert.throws(() => ミリ秒.生成する(-1));
+      assert.throws(() => ミリ秒.生成する(Number.POSITIVE_INFINITY));
+      assert.throws(() => ミリ秒.生成する(Number.NaN));
+    });
+  });
+
+  describe("デシベル", () => {
+    it("減衰を表す負の値と0を受け付ける", () => {
+      assert.strictEqual(デシベル.生成する(-20).数値(), -20);
+      assert.strictEqual(デシベル.生成する(0).数値(), 0);
+      assert.strictEqual(デシベル.生成する(10).数値(), 10);
+    });
+
+    it("無限大や非数では例外を投げる", () => {
+      assert.throws(() => デシベル.生成する(Number.POSITIVE_INFINITY));
+      assert.throws(() => デシベル.生成する(Number.NEGATIVE_INFINITY));
+      assert.throws(() => デシベル.生成する(Number.NaN));
     });
   });
 });

@@ -33,13 +33,13 @@ export class 双二次の濾波 extends 音声部品 {
   }
 
   遮断周波数を設定する(周波数: 周波数ヘルツ): this {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     this._濾波ノード.frequency.value = 周波数.数値();
     return this;
   }
 
   品質係数を設定する(品質係数: number): this {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     this._濾波ノード.Q.value = 品質係数;
     return this;
   }

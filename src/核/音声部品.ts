@@ -28,19 +28,19 @@ export class 音声部品 {
   }
 
   get 入力ノード(): AudioNode {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     return this._入力ノード;
   }
 
   get 出力ノード(): AudioNode {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     return this._出力ノード;
   }
 
   childs(子部品一覧: readonly 音声部品[] | Iterable<音声部品>): this {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     for (const 子 of 子部品一覧) {
-      子._破棄済みを検査する();
+      子.破棄済みを検査する();
       子.出力ノード.connect(this._入力ノード);
       子._親部品 = this;
       this._子部品一覧.push(子);
@@ -86,7 +86,7 @@ export class 音声部品 {
     return this._親部品;
   }
 
-  protected _破棄済みを検査する(): void {
+  protected 破棄済みを検査する(): void {
     if (this._破棄済み) {
       throw new Error("破棄済みの音声部品は操作できません");
     }

@@ -1,3 +1,4 @@
+import type { ミリ秒 } from "../値/ミリ秒.ts";
 import type { 秒 } from "../値/秒.ts";
 import { 配線ポート } from "../核/配線ポート.ts";
 import type { I音声の作業場 } from "../核/音声の作業場.ts";
@@ -15,7 +16,7 @@ export interface 演奏予定表構築引数 {
   readonly 作業場: I音声の作業場;
   readonly 起床源: I見張りの起床源;
   readonly 先読みの幅: 秒;
-  readonly 見張りの周期のミリ秒: number;
+  readonly 見張りの周期: ミリ秒;
   readonly 予約補充のしきい値: number;
 }
 
@@ -28,7 +29,7 @@ export class 演奏予定表 implements 起床コマンド {
   private readonly _作業場: I音声の作業場;
   private readonly _起床源: I見張りの起床源;
   private readonly _先読みの幅: 秒;
-  private readonly _見張りの周期のミリ秒: number;
+  private readonly _見張りの周期: ミリ秒;
   private readonly _予約補充のしきい値: number;
   private readonly _予約一覧: 演奏の予約[] = [];
   private _動作中: boolean = false;
@@ -40,7 +41,7 @@ export class 演奏予定表 implements 起床コマンド {
     this._作業場 = 引数.作業場;
     this._起床源 = 引数.起床源;
     this._先読みの幅 = 引数.先読みの幅;
-    this._見張りの周期のミリ秒 = 引数.見張りの周期のミリ秒;
+    this._見張りの周期 = 引数.見張りの周期;
     this._予約補充のしきい値 = 引数.予約補充のしきい値;
     this.on予約の補充が要る = new 配線ポート<予約補充コマンド>("演奏予定表.on予約の補充が要る");
   }
@@ -68,7 +69,7 @@ export class 演奏予定表 implements 起床コマンド {
     }
     this._動作中 = true;
     this._起床源.起こし始める({
-      周期のミリ秒: this._見張りの周期のミリ秒,
+      周期: this._見張りの周期,
       起こす: this,
     });
     this.起きる();

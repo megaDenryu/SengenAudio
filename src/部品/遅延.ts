@@ -46,13 +46,13 @@ export class 遅延 extends 音声部品 {
   }
 
   遅延の長さを設定する(長さ: 秒): this {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     this._遅延ノード.delayTime.value = 長さ.数値();
     return this;
   }
 
   帰還の比を設定する(比: 音量の比): this {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     this._帰還ノード.gain.value = 比.数値();
     return this;
   }

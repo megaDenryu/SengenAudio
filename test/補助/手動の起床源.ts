@@ -1,3 +1,4 @@
+import type { ミリ秒 } from "../../src/値/ミリ秒.ts";
 import type {
   I見張りの起床源,
   起床コマンド,
@@ -9,13 +10,13 @@ import type {
  */
 export class 手動の起床源 implements I見張りの起床源 {
   private _起床コマンド: 起床コマンド | null = null;
-  private _周期のミリ秒: number = 0;
+  private _周期: ミリ秒 | null = null;
   private _起こした回数: number = 0;
   private _停止した回数: number = 0;
 
   起こし始める(引数: 起床開始引数): void {
     this._起床コマンド = 引数.起こす;
-    this._周期のミリ秒 = 引数.周期のミリ秒;
+    this._周期 = 引数.周期;
   }
 
   起こすのをやめる(): void {
@@ -34,8 +35,11 @@ export class 手動の起床源 implements I見張りの起床源 {
     return this._起床コマンド !== null;
   }
 
-  get 周期のミリ秒(): number {
-    return this._周期のミリ秒;
+  get 周期(): ミリ秒 {
+    if (this._周期 === null) {
+      throw new Error("まだ起こし始められていないため、周期は決まっていません");
+    }
+    return this._周期;
   }
 
   get 起こした回数(): number {

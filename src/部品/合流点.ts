@@ -39,7 +39,7 @@ export class 合流点 extends 音声部品 {
    * 主経路とは別に、指定した音声部品へ信号を分岐して送る。
    */
   送り先を足す(送り先: 音声部品, 量: 音量の比): this {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     if (送り先.破棄済みか) {
       throw new Error("破棄済みの音声部品を送り先に指定することはできません");
     }
@@ -57,13 +57,13 @@ export class 合流点 extends 音声部品 {
   }
 
   音量を設定する(比: 音量の比): this {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     this._主利得ノード.gain.value = 比.数値();
     return this;
   }
 
   get 送り先数(): number {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     return this._送り先一覧.length;
   }
 }

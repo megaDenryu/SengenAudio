@@ -1,5 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { ミリ秒 } from "../../src/値/ミリ秒.ts";
 import { 秒 } from "../../src/値/秒.ts";
 import { 演奏予定表 } from "../../src/演奏/演奏予定表.ts";
 import { 偽音声の作業場 } from "../補助/偽音声の作業場.ts";
@@ -16,7 +17,7 @@ function テスト環境を準備する(予約補充のしきい値: number = 2)
     作業場,
     起床源,
     先読みの幅: 秒.生成する(0.1),
-    見張りの周期のミリ秒: 25,
+    見張りの周期: ミリ秒.生成する(25),
     予約補充のしきい値,
   });
   return { 作業場, 起床源, 予定表 };

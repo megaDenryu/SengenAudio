@@ -1,3 +1,5 @@
+import type { ミリ秒 } from "../値/ミリ秒.ts";
+
 /**
  * 起床源から起床通知を受けて仕事を行う規約インターフェース。
  */
@@ -6,7 +8,7 @@ export interface 起床コマンド {
 }
 
 export interface 起床開始引数 {
-  readonly 周期のミリ秒: number;
+  readonly 周期: ミリ秒;
   readonly 起こす: 起床コマンド;
 }
 
@@ -25,15 +27,12 @@ export class タイマーの起床源 implements I見張りの起床源 {
   private _タイマー識別子: ReturnType<typeof setInterval> | null = null;
 
   起こし始める(引数: 起床開始引数): void {
-    if (引数.周期のミリ秒 <= 0) {
-      throw new Error(`周期のミリ秒は0より大きくなければなりません: ${引数.周期のミリ秒}`);
-    }
     if (this._タイマー識別子 !== null) {
       this.起こすのをやめる();
     }
     this._タイマー識別子 = setInterval(() => {
       引数.起こす.起きる();
-    }, 引数.周期のミリ秒);
+    }, 引数.周期.数値());
   }
 
   起こすのをやめる(): void {

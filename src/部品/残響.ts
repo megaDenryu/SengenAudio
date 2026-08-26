@@ -37,7 +37,7 @@ export class 残響 extends 音声部品 {
   }
 
   get 応答緩衝(): AudioBuffer {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     return this._応答緩衝;
   }
 }

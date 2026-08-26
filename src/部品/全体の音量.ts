@@ -29,14 +29,14 @@ export class 全体の音量 extends 音声部品 {
   }
 
   音量を設定する(比: 音量の比): this {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     this._利得ノード.gain.value = 比.数値();
     this._現在の音量 = 比;
     return this;
   }
 
   get 現在の音量(): 音量の比 {
-    this._破棄済みを検査する();
+    this.破棄済みを検査する();
     return this._現在の音量;
   }
 }

@@ -8,10 +8,7 @@ export { 全体の音量, 全体の音量を作る, type 全体の音量構築�
 export { 残響, 残響を作る, type 残響構築引数 } from "./残響.ts";
 export { 遅延, 遅延を作る, type 遅延構築引数 } from "./遅延.ts";
 export { 動的圧縮, 動的圧縮を作る, type 動的圧縮構築引数 } from "./動的圧縮.ts";
-export {
-  濾波の種類一覧,
-  濾波の種類をWebAudio形式へ変換する,
-  type 濾波の種類,
-} from "./濾波の種類.ts";
+export { 濾波の種類 } from "./濾波の種類.ts";
+export { 発振の波形 } from "./発振の波形.ts";
 export { 双二次の濾波, 双二次の濾波を作る, type 双二次の濾波構築引数 } from "./双二次の濾波.ts";
 export { 合流点, 合流点を作る, type 合流点構築引数 } from "./合流点.ts";

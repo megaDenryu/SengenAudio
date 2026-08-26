@@ -1,6 +1,6 @@
 import type { 秒 } from "../../src/値/秒.ts";
 import type { 演奏コマンド } from "../../src/演奏/演奏コマンド.ts";
-import type { 予約補充コマンド } from "../../src/演奏/予約補充コマンド.ts";
+import type { 予約補充コマンド } from "../../src/演奏/演奏予定表.ts";
 
 export class 記録用演奏コマンド implements 演奏コマンド {
   readonly 実行された時刻一覧: number[] = [];

@@ -27,6 +27,24 @@ describe("音の値オブジェクト", () => {
       const 大きい秒 = 秒.生成する(2.0);
       assert.throws(() => 小さい秒.差を求める(大きい秒));
     });
+
+    it("以前か と 以後か は同じ時刻を含み、より前か は含まない", () => {
+      const 早い時刻 = 秒.生成する(1.0);
+      const 遅い時刻 = 秒.生成する(2.0);
+      const 同じ時刻 = 秒.生成する(1.0);
+
+      assert.strictEqual(早い時刻.以前か(遅い時刻), true);
+      assert.strictEqual(早い時刻.以前か(同じ時刻), true);
+      assert.strictEqual(遅い時刻.以前か(早い時刻), false);
+
+      assert.strictEqual(遅い時刻.以後か(早い時刻), true);
+      assert.strictEqual(早い時刻.以後か(同じ時刻), true);
+      assert.strictEqual(早い時刻.以後か(遅い時刻), false);
+
+      assert.strictEqual(早い時刻.より前か(遅い時刻), true);
+      assert.strictEqual(早い時刻.より前か(同じ時刻), false);
+      assert.strictEqual(遅い時刻.より前か(早い時刻), false);
+    });
   });
 
   describe("周波数ヘルツ", () => {

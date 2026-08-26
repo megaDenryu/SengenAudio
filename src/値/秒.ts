@@ -1,6 +1,7 @@
 /**
  * 音声の時計の時刻および時間間隔を表す値オブジェクト。
  * 0以上の有限な数値のみを受け付ける。
+ * 比較のうち 以前か と 以後か は同じ時刻を含み、より前か は含まない。
  */
 export class 秒 {
   private constructor(private readonly _値: number) {}
@@ -30,7 +31,23 @@ export class 秒 {
     return 秒.生成する(差);
   }
 
+  以前か(他: 秒): boolean {
+    return this._値 <= 他._値;
+  }
+
+  以後か(他: 秒): boolean {
+    return this._値 >= 他._値;
+  }
+
+  より前か(他: 秒): boolean {
+    return this._値 < 他._値;
+  }
+
   数値(): number {
     return this._値;
+  }
+
+  toString(): string {
+    return `${this._値}秒`;
   }
 }

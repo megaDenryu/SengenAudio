@@ -1,7 +1,7 @@
 import { 周波数ヘルツ } from "../値/周波数ヘルツ.ts";
 import type { I音声の作業場 } from "../核/音声の作業場.ts";
 import { 音声部品 } from "../核/音声部品.ts";
-import { 濾波の種類をWebAudio形式へ変換する, type 濾波の種類 } from "./濾波の種類.ts";
+import { 濾波の種類 } from "./濾波の種類.ts";
 
 export interface 双二次の濾波構築引数 {
   readonly 作業場: I音声の作業場;
@@ -18,7 +18,7 @@ export class 双二次の濾波 extends 音声部品 {
 
   constructor(引数: 双二次の濾波構築引数) {
     const 濾波ノード = 引数.作業場.双二次濾波ノードを作る();
-    濾波ノード.type = 濾波の種類をWebAudio形式へ変換する(引数.種類);
+    濾波ノード.type = 引数.種類.ブラウザの濾波ノードの種別名();
     濾波ノード.frequency.value = 引数.遮断周波数.数値();
     if (引数.品質係数 !== undefined) {
       濾波ノード.Q.value = 引数.品質係数;

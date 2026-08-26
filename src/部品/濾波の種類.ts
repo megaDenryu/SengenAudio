@@ -1,30 +1,30 @@
 /**
- * 双二次濾波器のフィルタ種別を表す判別共用体。
- * 文字列リテラルをそのまま外部へ露出させず、型安全な判別共用体として扱う。
+ * 双二次濾波器がどの帯域を通すかを表す値オブジェクト。
+ * ブラウザの音声機器が要求する種別の名前は、この型だけが知っている。
  */
-export type 濾波の種類 =
-  | { readonly 区分: "低音通過" }
-  | { readonly 区分: "高音通過" }
-  | { readonly 区分: "帯域通過" };
+export class 濾波の種類 {
+  private static readonly _低音通過 = new 濾波の種類("lowpass");
+  private static readonly _高音通過 = new 濾波の種類("highpass");
+  private static readonly _帯域通過 = new 濾波の種類("bandpass");
 
-export const 濾波の種類一覧 = {
-  低音通過: { 区分: "低音通過" } as const,
-  高音通過: { 区分: "高音通過" } as const,
-  帯域通過: { 区分: "帯域通過" } as const,
-} as const;
+  private constructor(private readonly _ブラウザの種別名: BiquadFilterType) {}
 
-/**
- * 濾波の種類を Web Audio API の BiquadFilterType 文字列へ変換する。
- */
-export function 濾波の種類をWebAudio形式へ変換する(
-  種類: 濾波の種類,
-): BiquadFilterType {
-  switch (種類.区分) {
-    case "低音通過":
-      return "lowpass";
-    case "高音通過":
-      return "highpass";
-    case "帯域通過":
-      return "bandpass";
+  static 低音通過(): 濾波の種類 {
+    return 濾波の種類._低音通過;
+  }
+
+  static 高音通過(): 濾波の種類 {
+    return 濾波の種類._高音通過;
+  }
+
+  static 帯域通過(): 濾波の種類 {
+    return 濾波の種類._帯域通過;
+  }
+
+  /**
+   * ブラウザの濾波ノードへ渡す種別の名前を取り出す。生の名前が出てよい唯一の口である。
+   */
+  ブラウザの濾波ノードの種別名(): BiquadFilterType {
+    return this._ブラウザの種別名;
   }
 }

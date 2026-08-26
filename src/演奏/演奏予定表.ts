@@ -1,6 +1,6 @@
 import type { ミリ秒 } from "../値/ミリ秒.ts";
 import type { 秒 } from "../値/秒.ts";
-import { 配線ポート } from "../核/配線ポート.ts";
+import { 配線ポート, type 配線可能 } from "../核/配線ポート.ts";
 import type { I音声の作業場 } from "../核/音声の作業場.ts";
 import type { 演奏の予約 } from "./演奏コマンド.ts";
 import type { I見張りの起床源, 起床コマンド } from "./見張りの起床源.ts";
@@ -24,7 +24,7 @@ export interface 演奏予定表構築引数 {
  * 音声の時計に基づいて先読みし、予約された時刻の演奏コマンドを発行する予定表。
  * 起床源に自分自身を起床コマンドとして渡すため、見張りの1周は起床コマンドの規約として公開されている。
  */
-export class 演奏予定表 implements 起床コマンド {
+export class 演奏予定表 implements 起床コマンド, 配線可能<予約補充コマンド> {
   readonly on予約の補充が要る: 配線ポート<予約補充コマンド>;
   private readonly _作業場: I音声の作業場;
   private readonly _起床源: I見張りの起床源;
@@ -44,6 +44,11 @@ export class 演奏予定表 implements 起床コマンド {
     this._見張りの周期 = 引数.見張りの周期;
     this._予約補充のしきい値 = 引数.予約補充のしきい値;
     this.on予約の補充が要る = new 配線ポート<予約補充コマンド>("演奏予定表.on予約の補充が要る");
+  }
+
+  配線する(補充: 予約補充コマンド): this {
+    this.on予約の補充が要る.配線する(補充);
+    return this;
   }
 
   予約する(予約: 演奏の予約): void {
@@ -100,10 +105,7 @@ export class 演奏予定表 implements 起床コマンド {
       this._予約一覧.shift();
       最初の予約.コマンド.演奏する(最初の予約.開始時刻);
     }
-    if (
-      this.on予約の補充が要る.配線済みか &&
-      this._予約一覧.length <= this._予約補充のしきい値
-    ) {
+    if (this.on予約の補充が要る.配線済みか && this._予約一覧.length <= this._予約補充のしきい値) {
       this.on予約の補充が要る.先.補充する();
     }
   }

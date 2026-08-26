@@ -1,6 +1,7 @@
 import type { 周波数ヘルツ } from "../値/周波数ヘルツ.ts";
 import { 秒 } from "../値/秒.ts";
 import { 音量の比 } from "../値/音量の比.ts";
+import { 乱数の種 } from "../値/乱数の種.ts";
 import type { I音声の作業場 } from "../核/音声の作業場.ts";
 import type { 音声部品 } from "../核/音声部品.ts";
 import { 決定論的疑似乱数 } from "../部品/疑似乱数.ts";
@@ -22,7 +23,7 @@ export interface 撥弦合成の音源構築引数 {
   readonly 作業場: I音声の作業場;
   readonly 減衰の強さ: number;
   readonly 胴の濾波: 撥弦胴濾波設定;
-  readonly 種?: number;
+  readonly 種?: 乱数の種;
 }
 
 export interface 撥弦発音引数 {
@@ -38,7 +39,7 @@ export interface 撥弦発音引数 {
 export class 撥弦合成の音源 extends 音源の基底 {
   private readonly _減衰の強さ: number;
   private readonly _胴の濾波: 撥弦胴濾波設定;
-  private readonly _種: number;
+  private readonly _種: 乱数の種;
 
   constructor(引数: 撥弦合成の音源構築引数) {
     super(引数.作業場);
@@ -47,7 +48,7 @@ export class 撥弦合成の音源 extends 音源の基底 {
     }
     this._減衰の強さ = 引数.減衰の強さ;
     this._胴の濾波 = 引数.胴の濾波;
-    this._種 = 引数.種 ?? 12345;
+    this._種 = 引数.種 ?? 乱数の種.生成する(12345);
   }
 
   鳴らす(引数: 撥弦発音引数): void {

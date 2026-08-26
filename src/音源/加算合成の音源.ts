@@ -45,8 +45,8 @@ export class 加算合成の音源 extends 音源の基底 {
     const 発音台帳 = this.発音を始める(引数.出力先);
 
     const 開始秒 = 引数.開始時刻.数値();
-    let 最大停止秒 = 開始秒;
-    const 発振一覧: OscillatorNode[] = [];
+    let 最も遅い停止秒 = 開始秒;
+    let 最も遅く鳴り終わる発振: OscillatorNode | null = null;
 
     for (const 倍音 of this._倍音一覧) {
       const 発振 = this.作業場.発振ノードを作る();
@@ -58,8 +58,9 @@ export class 加算合成の音源 extends 音源の基底 {
       発振.frequency.setValueAtTime(引数.周波数.数値() * 倍音.比, 開始秒);
 
       const 停止秒 = 開始秒 + 引数.長さ.数値() + 倍音.減衰の秒数.数値();
-      if (停止秒 > 最大停止秒) {
-        最大停止秒 = 停止秒;
+      if (最も遅く鳴り終わる発振 === null || 停止秒 > 最も遅い停止秒) {
+        最も遅い停止秒 = 停止秒;
+        最も遅く鳴り終わる発振 = 発振;
       }
 
       利得.gain.setValueAtTime(倍音.利得.数値(), 開始秒);
@@ -70,10 +71,11 @@ export class 加算合成の音源 extends 音源の基底 {
 
       発振.start(開始秒);
       発振.stop(停止秒);
-      発振一覧.push(発振);
     }
 
-    const 主発振 = 発振一覧[0];
-    主発振.onended = () => this.発音を終える(発音台帳);
+    if (最も遅く鳴り終わる発振 === null) {
+      throw new Error("倍音一覧が空でないのに発振ノードが1つも作られませんでした");
+    }
+    最も遅く鳴り終わる発振.onended = () => this.発音を終える(発音台帳);
   }
 }

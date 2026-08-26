@@ -22,6 +22,8 @@ import {
  * 音声出力は行わず、接続の記録と時刻の進行のみを扱う。
  */
 export class 偽音声の作業場 implements I音声の作業場 {
+  readonly 作った発振ノード一覧: 偽OscillatorNode[] = [];
+  readonly 作った動的圧縮ノード一覧: 偽DynamicsCompressorNode[] = [];
   private _現在時刻秒: number = 0;
   private readonly _標本率: number;
   private readonly _出力先: 偽AudioDestinationNode;
@@ -60,7 +62,9 @@ export class 偽音声の作業場 implements I音声の作業場 {
   }
 
   動的圧縮ノードを作る(): DynamicsCompressorNode {
-    return new 偽DynamicsCompressorNode();
+    const ノード = new 偽DynamicsCompressorNode();
+    this.作った動的圧縮ノード一覧.push(ノード);
+    return ノード;
   }
 
   緩衝を作る(引数: 緩衝生成引数): AudioBuffer {
@@ -72,7 +76,9 @@ export class 偽音声の作業場 implements I音声の作業場 {
   }
 
   発振ノードを作る(): OscillatorNode {
-    return new 偽OscillatorNode();
+    const ノード = new 偽OscillatorNode();
+    this.作った発振ノード一覧.push(ノード);
+    return ノード;
   }
 
   出力先ノード(): AudioDestinationNode {

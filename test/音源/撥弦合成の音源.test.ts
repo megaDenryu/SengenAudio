@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { 秒 } from "../../src/値/秒.ts";
+import { 乱数の種 } from "../../src/値/乱数の種.ts";
 import { 周波数ヘルツ } from "../../src/値/周波数ヘルツ.ts";
 import { 音声の出力先を作る } from "../../src/部品/音声の出力先.ts";
 import { 撥弦合成の音源 } from "../../src/音源/撥弦合成の音源.ts";
@@ -17,7 +18,7 @@ describe("撥弦合成の音源", () => {
         開始遮断周波数: 周波数ヘルツ.生成する(6000),
         終了遮断周波数: 周波数ヘルツ.生成する(2600),
       },
-      種: 42,
+      種: 乱数の種.生成する(42),
     });
 
     音源.鳴らす({

@@ -28,6 +28,39 @@ describe("加算合成の音源", () => {
     assert.strictEqual(音源.破棄済みか, false);
   });
 
+  it("最も遅く鳴り終わる倍音の終了通知で発音が閉じる", () => {
+    const 作業場 = new 偽音声の作業場();
+    const 出力先 = 音声の出力先を作る({ 作業場 });
+    const 音源 = new 加算合成の音源({
+      作業場,
+      倍音一覧: [
+        { 比: 1.0, 利得: 音量の比.生成する(0.5), 減衰の秒数: 秒.生成する(0.1) },
+        { 比: 2.0, 利得: 音量の比.生成する(0.25), 減衰の秒数: 秒.生成する(1.0) },
+      ],
+    });
+
+    音源.鳴らす({
+      開始時刻: 秒.ゼロ(),
+      周波数: 周波数ヘルツ.生成する(440),
+      長さ: 秒.生成する(0.5),
+      出力先,
+    });
+
+    const 発振一覧 = 作業場.作った発振ノード一覧;
+    assert.strictEqual(発振一覧.length, 2);
+    assert.strictEqual(発振一覧[0].onended, null);
+
+    const 終了通知 = 発振一覧[1].onended;
+    if (終了通知 === null) {
+      throw new Error("最も遅く鳴り終わる倍音に終了通知が掛かっていません");
+    }
+    assert.strictEqual(発振一覧[0].切断回数, 0);
+
+    終了通知.call(発振一覧[1], new Event("ended"));
+    assert.strictEqual(発振一覧[0].切断回数 > 0, true);
+    assert.strictEqual(発振一覧[1].切断回数 > 0, true);
+  });
+
   it("空の倍音一覧では例外を投げる", () => {
     const 作業場 = new 偽音声の作業場();
     assert.throws(

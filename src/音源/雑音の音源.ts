@@ -1,5 +1,6 @@
 import type { 周波数ヘルツ } from "../値/周波数ヘルツ.ts";
 import type { 秒 } from "../値/秒.ts";
+import type { 乱数の種 } from "../値/乱数の種.ts";
 import type { I音声の作業場 } from "../核/音声の作業場.ts";
 import type { 音声部品 } from "../核/音声部品.ts";
 import { 決定論的疑似乱数 } from "../部品/疑似乱数.ts";
@@ -14,7 +15,7 @@ export interface 雑音帯域濾波設定 {
 
 export interface 雑音の音源構築引数 {
   readonly 作業場: I音声の作業場;
-  readonly 種: number;
+  readonly 種: 乱数の種;
   readonly 帯域の濾波: 雑音帯域濾波設定;
   readonly 減衰の秒数: 秒;
 }
@@ -29,7 +30,7 @@ export interface 雑音発音引数 {
  * 決定論的疑似乱数から生成した白色雑音に帯域濾波と減衰を施す音源。
  */
 export class 雑音の音源 extends 音源の基底 {
-  private readonly _種: number;
+  private readonly _種: 乱数の種;
   private readonly _帯域の濾波: 雑音帯域濾波設定;
   private readonly _減衰の秒数: 秒;
 

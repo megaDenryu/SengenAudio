@@ -8,6 +8,7 @@ class 偽AudioContext extends 偽BaseAudioContext implements AudioContext {
   outputLatency: number = 0;
   override state: AudioContextState = "running";
   閉じられたか: boolean = false;
+  再開された回数: number = 0;
 
   状態を設定する(新状態: AudioContextState): void { this.state = 新状態; }
   async close(): Promise<void> {
@@ -19,6 +20,10 @@ class 偽AudioContext extends 偽BaseAudioContext implements AudioContext {
   createMediaStreamSource(): MediaStreamAudioSourceNode { throw new Error("未実装"); }
   getOutputTimestamp(): AudioTimestamp { throw new Error("未実装"); }
   async suspend(): Promise<void> { this.state = "suspended"; }
+  override async resume(): Promise<void> {
+    this.再開された回数++;
+    this.state = "running";
+  }
 }
 
 function 偽環境で実行する(
@@ -49,6 +54,19 @@ describe("ブラウザの音声の作業場", () => {
       assert.notStrictEqual(作業場, undefined);
       assert.notStrictEqual(取得(), null);
     });
+  });
+
+  it("注入した音声処理の場に対して再開する()がresumeを呼ぶ", async () => {
+    const 偽の場 = new 偽AudioContext();
+    const 作業場 = ブラウザの音声の作業場.作成する(偽の場);
+
+    await 偽の場.suspend();
+    assert.strictEqual(作業場.状態(), "停止中");
+    assert.strictEqual(偽の場.再開された回数, 0);
+
+    await 作業場.再開する();
+    assert.strictEqual(偽の場.再開された回数, 1);
+    assert.strictEqual(作業場.状態(), "動作中");
   });
 
   it("状態()が各状態を正しく日本語に変換する", () => {

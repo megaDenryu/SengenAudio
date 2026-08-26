@@ -56,8 +56,21 @@ describe("効果部品群", () => {
       戻り秒: 秒.生成する(0.2),
     });
 
+    const ノード = 作業場.作った動的圧縮ノード一覧[0];
+    assert.strictEqual(ノード.threshold.value, -20);
+    assert.strictEqual(ノード.knee.value, 10);
+
     圧縮.圧縮を始める音量を設定する(デシベル.生成する(-15));
+    圧縮.圧縮の折れ曲がりの幅を設定する(デシベル.生成する(6));
+    圧縮.圧縮比を設定する(8);
     圧縮.立ち上がり秒を設定する(秒.生成する(0.02));
+    圧縮.戻り秒を設定する(秒.生成する(0.4));
+
+    assert.strictEqual(ノード.threshold.value, -15);
+    assert.strictEqual(ノード.knee.value, 6);
+    assert.strictEqual(ノード.ratio.value, 8);
+    assert.strictEqual(ノード.attack.value, 0.02);
+    assert.strictEqual(ノード.release.value, 0.4);
     assert.strictEqual(圧縮.破棄済みか, false);
   });
 

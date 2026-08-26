@@ -1,8 +1,4 @@
 export { 決定論的疑似乱数 } from "./疑似乱数.ts";
-export {
-  残響の応答の緩衝を作る,
-  type 残響の応答の引数,
-} from "./残響の応答を作る.ts";
 export { 音声の出力先, 音声の出力先を作る, type 音声の出力先構築引数 } from "./音声の出力先.ts";
 export { 全体の音量, 全体の音量を作る, type 全体の音量構築引数 } from "./全体の音量.ts";
 export { 残響, 残響を作る, type 残響構築引数 } from "./残響.ts";

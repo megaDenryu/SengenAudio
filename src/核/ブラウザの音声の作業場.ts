@@ -12,8 +12,7 @@ export class ブラウザの音声の作業場 implements I音声の作業場 {
 
   private constructor(private readonly _音声処理の場: AudioContext) {}
 
-  static 作成する(): ブラウザの音声の作業場 {
-    const 音声処理の場 = new AudioContext();
+  static 作成する(音声処理の場: AudioContext = new AudioContext()): ブラウザの音声の作業場 {
     return new ブラウザの音声の作業場(音声処理の場);
   }
 

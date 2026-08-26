@@ -1,3 +1,5 @@
+import type { 乱数の種 } from "../値/乱数の種.ts";
+
 /**
  * 残響の応答生成などに用いる決定論的な疑似乱数生成器。
  * 同じ種(シード値)から常に同一の乱数列を生成することを保証する。
@@ -5,15 +7,11 @@
 export class 決定論的疑似乱数 {
   private _状態: number;
 
-  private constructor(種: number) {
-    const 整数種 = Math.trunc(種);
-    if (整数種 === 0) {
-      throw new Error("疑似乱数の種に0を指定することはできません。非0の数値を指定してください");
-    }
-    this._状態 = 整数種 >>> 0;
+  private constructor(種: 乱数の種) {
+    this._状態 = 種.数値() >>> 0;
   }
 
-  static 種から生成する(種: number): 決定論的疑似乱数 {
+  static 種から生成する(種: 乱数の種): 決定論的疑似乱数 {
     return new 決定論的疑似乱数(種);
   }
 
